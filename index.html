@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<script>window.onerror = function(message, source, lineno, colno, error) { fetch("http://localhost:3001/__log_error", { method: "POST", body: JSON.stringify({message, source, lineno, colno, error: error ? error.stack : ""}) }); }; window.addEventListener("unhandledrejection", function(event) { fetch("http://localhost:3001/__log_error", { method: "POST", body: JSON.stringify({message: event.reason ? event.reason.message : "Unhandled Promise Rejection", stack: event.reason ? event.reason.stack : ""}) }); });</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MultimediaHub - Music Distribution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: '#0a0a0c',
+              surface: '#121215',
+              surfaceHighlight: '#1e1e24',
+              primary: '#6366f1', // Indigo 500
+              primaryHover: '#4f46e5',
+              accent: '#ec4899', // Pink 500
+              success: '#10b981',
+              warning: '#f59e0b',
+              danger: '#ef4444',
+              text: '#e2e8f0',
+              muted: '#94a3b8',
+              border: '#2d2d35',
+              
+              // Login Page Specific Palette
+              loginBg: '#0f172a',
+              loginInput: '#1e293b',
+              brandStart: '#ff416c',
+              brandEnd: '#ff4b2b',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background-color: #0a0a0c;
+        color: #e2e8f0;
+        font-family: 'Inter', sans-serif;
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0a0c;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2d2d35;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #4b5563;
+      }
+      .glass {
+        background: rgba(18, 18, 21, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .login-glass {
+        background: rgba(15, 23, 42, 0.65);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.574.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
+    "framer-motion": "https://esm.sh/framer-motion@11.18.2",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.96.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Clear stale Supabase auth tokens to prevent "Invalid Refresh Token" black screen crash
+      try {
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && (key.startsWith('sb-') || key.includes('supabase'))) {
+            keysToRemove.push(key);
+          }
+        }
+        // Only clear if there's clearly a bad token (can't verify without network call)
+        // We'll do a soft sanity check: if token exists but looks malformed, remove it
+        keysToRemove.forEach(key => {
+          try {
+            const val = localStorage.getItem(key);
+            if (val) {
+              const parsed = JSON.parse(val);
+              // If refresh_token is missing or empty, clear it
+              if (parsed && parsed.refresh_token === '') {
+                localStorage.removeItem(key);
+                console.warn('[MultimediaHub] Cleared empty refresh token for key:', key);
+              }
+            }
+          } catch(e) {
+            // If JSON parse fails, the stored value is corrupt — remove it
+            localStorage.removeItem(key);
+            console.warn('[MultimediaHub] Cleared corrupt auth key:', key);
+          }
+        });
+      } catch(e) {
+        console.warn('[MultimediaHub] Could not clean localStorage:', e);
+      }
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

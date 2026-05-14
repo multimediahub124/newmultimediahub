@@ -1,0 +1,1 @@
+ALTER TABLE public.releases ADD COLUMN IF NOT EXISTS taken_down_at TIMESTAMP WITH TIME ZONE;

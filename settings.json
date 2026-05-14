@@ -1,0 +1,12 @@
+[
+  {
+    "key": "payment_upi_id",
+    "value": "your-upi-id@bank",
+    "updated_at": "2026-03-22T21:45:31.689215+00:00"
+  },
+  {
+    "key": "payment_qr_url",
+    "value": "",
+    "updated_at": "2026-03-22T21:45:31.689215+00:00"
+  }
+]
